@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>Unknown Visions | Research Laboratory</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(
+    ellipse at top, #102b40, #050811 70%
+  );
+  color: #e0f2fe;
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 25px;
+  border-bottom: 1px solid #38bdf844;
+  letter-spacing: 4px;
+  color: #38bdf8;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 55px);
+  letter-spacing: 5px;
+  text-shadow: 0 0 25px #38bdf866;
+}
+
+p {
+  color: #a5b8ce;
+  line-height: 1.7;
+}
+
+.core {
+  width: 150px;
+  height: 150px;
+  margin: 35px auto;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px #38bdf855;
+  }
+  50% {
+    box-shadow: 0 0 65px #38bdf899,
+    inset 0 0 30px #38bdf855;
+  }
+}
+
+.modes, .portals {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+button, .portal {
+  display: block;
+  background: #0b1523;
+  border: 1px solid var(--color, #38bdf8);
+  border-radius: 8px;
+  color: var(--color, #38bdf8);
+  padding: 18px 10px;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover, .portal:hover,
+button:focus-visible,
+.portal:focus-visible,
+button[aria-pressed="true"] {
+  box-shadow: 0 0 20px #38bdf844;
+  background: #142b40;
+}
+
+.panel {
+  background: #0b1523;
+  border: 1px solid #38bdf844;
+  border-radius: 12px;
+  padding: 28px 20px;
+  margin: 25px 0;
+}
+
+footer {
+  padding: 25px;
+  font-size: 12px;
+  color: #8293a8;
+  border-top: 1px solid #38bdf833;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  UNKNOWN VISIONS
+</header>
+
+<main>
+
+  <div class="core">⚡</div>
+
+  <h1>UNKNOWN VISIONS</h1>
+
+  <p>
+    Research. Engineering. Innovation.
+    Technological Development.
+  </p>
+
+  <h2>Laboratory Modes</h2>
+
+  <div class="modes">
+
+    <button onclick="changeMode('Scientist', this)"
+    aria-pressed="true">
+      Scientist
+    </button>
+
+    <button onclick="changeMode('Engineer', this)"
+    aria-pressed="false">
+      Engineer
+    </button>
+
+    <button onclick="changeMode('Developer', this)"
+    aria-pressed="false">
+      Developer
+    </button>
+
+    <button onclick="changeMode('Customer', this)"
+    aria-pressed="false">
+      Customer
+    </button>
+
+    <button onclick="changeMode('Mystic', this)"
+    aria-pressed="false">
+      Mystic
+    </button>
+
+  </div>
+
+  <section class="panel" aria-live="polite">
+
+    <h2 id="mode-title">Scientist Mode</h2>
+
+    <p id="mode-description">
+      Explore theories, research new concepts
+      and investigate the principles of reality.
+    </p>
+
+  </section>
+
+  <h2>Eclipse Ecosystem</h2>
+
+  <div class="portals">
+
+    <a class="portal"
+    style="--color: #38bdf8"
+    href="./nexus.html">
+      Eclipse Nexus
+    </a>
+
+    <a class="portal"
+    style="--color: #c084fc"
+    href="https://vision.eclipsestk.com">
+      Eclipse Vision
+    </a>
+
+    <a class="portal"
+    style="--color: #e9c77b"
+    href="https://eclipsestk.com">
+      Eclipse STK
+    </a>
+
+  </div>
+
+  <section class="panel">
+
+    <h2>Arinjah</h2>
+    <p>The Key Master — Guardian of the Nexus.</p>
+    <p>
+      Connecting imagination, knowledge
+      and material creation.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  Revolutionizing Design at the Speed of Light
+</footer>
+
+<script>
+const modes = {
+  Scientist:
+    "Explore theories, research new concepts and investigate the principles of reality.",
+
+  Engineer:
+    "Develop prototypes, technologies and intelligent systems.",
+
+  Developer:
+    "Build software, applications and interconnected digital experiences.",
+
+  Customer:
+    "Explore product concepts, innovations and creative experiences.",
+
+  Mystic:
+    "Explore philosophy, the Aetherion System and the relationship between consciousness and creation."
+};
+
+function changeMode(mode, button) {
+
+  document.getElementById("mode-title")
+    .textContent = mode + " Mode";
+
+  document.getElementById("mode-description")
+    .textContent = modes[mode];
+
+  document.querySelectorAll(".modes button")
+    .forEach(item => {
+      item.setAttribute("aria-pressed", "false");
+    });
+
+  button.setAttribute("aria-pressed", "true");
+}
+</script>
+
+</body>
+</html>
