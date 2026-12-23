@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Eclipse Nexus | Arinjah</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --energy: #38bdf8;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at center, #13243b, #03060d 75%
+  );
+  color: #e2e8f0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #334155;
+  color: var(--energy);
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 56px);
+  letter-spacing: 5px;
+  text-shadow: 0 0 25px var(--energy);
+}
+
+p {
+  color: #a5b8ce;
+  line-height: 1.7;
+}
+
+.gateway {
+  position: relative;
+  width: min(240px, 75vw);
+  aspect-ratio: 1;
+  margin: 45px auto;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 3px dashed var(--energy);
+  border-radius: 50%;
+  animation: rotate 15s linear infinite;
+  box-shadow: 0 0 25px var(--energy);
+}
+
+.ring-two {
+  position: absolute;
+  inset: 20px;
+  border: 2px dotted var(--energy);
+  border-radius: 50%;
+  animation: rotate 10s linear infinite reverse;
+}
+
+.ring-three {
+  position: absolute;
+  inset: 38px;
+  border: 2px solid var(--energy);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.core {
+  z-index: 2;
+  color: var(--energy);
+  text-shadow: 0 0 20px var(--energy);
+}
+
+.core-symbol {
+  font-size: 45px;
+}
+
+.core-name {
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 45px var(--energy),
+    inset 0 0 25px var(--energy);
+  }
+}
+
+.destinations {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.destination {
+  background: #0b1320;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 22px 12px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.destination:hover,
+.destination:focus-visible,
+.destination[aria-pressed="true"] {
+  box-shadow: 0 0 20px var(--accent);
+  background: #142239;
+}
+
+.destination strong {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.destination small {
+  color: #a5b8ce;
+}
+
+.panel {
+  background: #0b1320;
+  border: 1px solid var(--energy);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.panel h2 {
+  color: var(--energy);
+}
+
+.enter {
+  display: inline-block;
+  border: 1px solid var(--energy);
+  background: #121e30;
+  border-radius: 7px;
+  color: var(--energy);
+  text-decoration: none;
+  padding: 15px 25px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.enter:hover,
+.enter:focus-visible {
+  box-shadow: 0 0 20px var(--energy);
+}
+
+footer {
+  padding: 25px;
+  border-top: 1px solid #334155;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+footer a {
+  color: #38bdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring, .ring-two, .ring-three {
+    animation: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  UNKNOWN VISIONS | ECLIPSE NEXUS
+</header>
+
+<main>
+
+  <h1>ECLIPSE NEXUS</h1>
+
+  <p>Imagine. Engineer. Materialize.</p>
+
+  <div class="gateway" aria-hidden="true">
+
+    <div class="ring"></div>
+    <div class="ring-two"></div>
+    <div class="ring-three"></div>
+
+    <div class="core">
+      <div class="core-symbol">✧</div>
+      <div class="core-name">ARINJAH</div>
+    </div>
+
+  </div>
+
+  <p>The Key Master — Guardian of the Gateway</p>
+
+  <section class="destinations"
+  aria-label="Choose a destination">
+
+    <button class="destination"
+    style="--accent: #38bdf8"
+    onclick="selectPortal('unknown', this)"
+    aria-pressed="true">
+
+      <strong>UNKNOWN VISIONS</strong>
+      <small>Research & Engineering</small>
+
+    </button>
+
+    <button class="destination"
+    style="--accent: #c084fc"
+    onclick="selectPortal('vision', this)"
+    aria-pressed="false">
+
+      <strong>ECLIPSE VISION</strong>
+      <small>Art & Visualization</small>
+
+    </button>
+
+    <button class="destination"
+    style="--accent: #e9c77b"
+    onclick="selectPortal('stk', this)"
+    aria-pressed="false">
+
+      <strong>ECLIPSE STK</strong>
+      <small>Fashion & Commerce</small>
+
+    </button>
+
+  </section>
+
+  <section class="panel" aria-live="polite">
+
+    <h2 id="portalTitle">Unknown Visions</h2>
+
+    <p id="portalDescription">
+      The laboratory of research,
+      engineering and innovation.
+    </p>
+
+    <p id="arinjahMessage">
+      Arinjah: The path to invention
+      begins with a question.
+    </p>
+
+    <a id="portalLink"
+    class="enter"
+    href="./index.html">
+      Enter Unknown Visions
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <p>
+    Revolutionizing Design at the Speed of Light
+  </p>
+
+  <a href="./index.html">
+    Return to Unknown Visions Laboratory
+  </a>
+
+</footer>
+
+<script>
+
+const portals = {
+
+  unknown: {
+    title: "Unknown Visions",
+    color: "#38bdf8",
+    description:
+      "The laboratory of research, engineering and innovation.",
+    message:
+      "Arinjah: The path to invention begins with a question.",
+    url: "./index.html"
+  },
+
+  vision: {
+    title: "Eclipse Vision",
+    color: "#c084fc",
+    description:
+      "The realm of art, animation, comics and creative visualization.",
+    message:
+      "Arinjah: Imagination is the doorway between possibility and reality.",
+    url: "https://vision.eclipsestk.com"
+  },
+
+  stk: {
+    title: "Eclipse STK",
+    color: "#e9c77b",
+    description:
+      "The central ecosystem of fashion, products, design and culture.",
+    message:
+      "Arinjah: Through creation, a vision becomes tangible.",
+    url: "https://eclipsestk.com"
+  }
+
+};
+
+function selectPortal(key, button) {
+
+  const portal = portals[key];
+
+  document.documentElement.style.setProperty(
+    "--energy", portal.color
+  );
+
+  document.getElementById("portalTitle")
+    .textContent = portal.title;
+
+  document.getElementById("portalDescription")
+    .textContent = portal.description;
+
+  document.getElementById("arinjahMessage")
+    .textContent = portal.message;
+
+  const link = document.getElementById("portalLink");
+
+  link.href = portal.url;
+  link.textContent = "Enter " + portal.title;
+
+  document.querySelectorAll(".destination")
+    .forEach(item => {
+      item.setAttribute("aria-pressed", "false");
+    });
+
+  button.setAttribute("aria-pressed", "true");
+
+}
+
+</script>
+
+</body>
+</html>
