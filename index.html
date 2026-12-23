@@ -11,6 +11,37 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr 230px}.devices,.roadmap{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.shell{padding:0 17px}.header{align-items:flex-start;flex-direction:column;justify-content:center;padding:18px 0;gap:16px}.nav{gap:14px;font-size:13px}.hero{grid-template-columns:1fr;padding:35px 0 26px;gap:4px}.orb{max-width:185px;width:100%;margin:auto;grid-row:1}.hero h1{font-size:42px}.devices{gap:8px}.device{padding:12px}.visual{height:132px;transform:scale(.95)}.details{grid-template-columns:1fr;gap:8px;padding:19px}.roadmap,.links{grid-template-columns:1fr}.foot{flex-direction:column}.mode{flex:1;min-width:95px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit{animation:none}.device{transition:none}}
+
+/* Bruce Vision — isolated floating assistant */
+body{padding-bottom:72px}
+#bruce-widget{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:100;max-width:calc(100% - 36px);color:#eef6ff;text-align:left}
+#bruce-widget [hidden]{display:none!important}
+#bruce-widget button,#bruce-widget input{font:inherit}
+#bruce-launch{display:flex;align-items:center;gap:11px;background:#102638;border:1px solid #59d8ff;border-radius:40px;padding:10px 16px 10px 10px;box-shadow:0 7px 32px #0009;color:#eaf9ff;font-size:14px;font-weight:750}
+#bruce-launch:hover{background:#16384d}
+.bruce-avatar{width:36px;height:36px;border:1px solid #59d8ff;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#164a65,#101f31 80%);box-shadow:inset 0 0 12px #59d8ff22;flex:none;position:relative}
+.bruce-avatar:before{content:"";width:20px;height:15px;border:1px solid #83e8ff;border-radius:5px;background:#0b1827;box-shadow:0 0 10px #59d8ff55}
+.bruce-avatar:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:#a3f4ff;box-shadow:8px 0 #a3f4ff;transform:translateX(-4px)}
+#bruce-panel{width:min(380px,calc(100vw - 36px));height:min(610px,calc(100vh - 40px));height:min(610px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#0b1524;border:1px solid #4d9bb8;border-radius:15px;overflow:hidden;box-shadow:0 18px 65px #000b}
+.bruce-head{display:flex;align-items:center;gap:11px;padding:14px 14px;background:#102337;border-bottom:1px solid #2b4c60}
+.bruce-head strong{display:block;font-size:16px;letter-spacing:.04em}
+.bruce-head small{display:block;font-size:12px;color:#a1b8cc;margin-top:3px}
+#bruce-close{margin-left:auto;border:1px solid #37576d;border-radius:8px;background:#142b3e;color:#d5f0ff;min-width:36px;height:36px;font-size:21px;line-height:1;flex:none}
+#bruce-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:15px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin;scrollbar-color:#34566c #0b1524}
+.bruce-message{border:1px solid #263f55;border-radius:11px;padding:11px 13px;max-width:95%;background:#142438;color:#dceaf6;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.bruce-message.user{align-self:flex-end;background:#154056;border-color:#2d7895;color:#effaff}
+.bruce-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+.bruce-action{display:inline-flex;align-items:center;font-size:12px!important;border:1px solid #3e788f;background:#102638;color:#9ce9ff;border-radius:6px;padding:6px 9px;text-decoration:none;cursor:pointer;text-align:left;line-height:1.35}
+.bruce-action:hover,.bruce-topic:hover{background:#1a3a50}
+.bruce-quick{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;border-top:1px solid #263f55}
+.bruce-topic{background:#122539;border:1px solid #34566d;color:#a6dff5;border-radius:14px;padding:6px 9px;font-size:12px!important;line-height:1.25}
+#bruce-form{padding:10px 12px 12px;border-top:1px solid #263f55;display:flex;gap:7px;background:#0e1b2a}
+#bruce-input{flex:1;min-width:0;background:#080f19;border:1px solid #395770;border-radius:7px;color:#eef6ff;padding:10px;font-size:16px!important}
+#bruce-input::placeholder{color:#91a8bd;font-size:14px}
+#bruce-send{background:#59d8ff;color:#07131f;border:0;border-radius:7px;padding:10px 13px;font-weight:750;font-size:14px!important}
+#bruce-widget button:focus-visible,#bruce-widget input:focus-visible,#bruce-widget a:focus-visible{outline:2px solid #8eeaff;outline-offset:2px}
+@media(max-width:600px){#bruce-widget{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100% - 24px)}#bruce-panel{width:min(390px,calc(100vw - 24px));height:min(570px,calc(100vh - 24px));height:min(570px,calc(100dvh - 24px))}.bruce-head{padding:10px 12px}.bruce-quick{padding:7px 10px}#bruce-log{padding:11px}.bruce-message{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -40,6 +71,24 @@
 </main>
 <footer class="foot"><span>Unknown Visions · Experimental concepts</span><span>Revolutionizing Design at the Speed of Light.</span></footer>
 </div>
+
+<aside id="bruce-widget" aria-label="Bruce Vision assistant">
+  <button id="bruce-launch" type="button" aria-expanded="false" aria-controls="bruce-panel"><span class="bruce-avatar" aria-hidden="true"></span>Ask Bruce Vision</button>
+  <div id="bruce-panel" hidden aria-labelledby="bruce-title" role="region">
+    <div class="bruce-head"><span class="bruce-avatar" aria-hidden="true"></span><div><strong id="bruce-title">Bruce Vision</strong><small>Research guide · V1 · Built-in answers</small></div><button id="bruce-close" type="button" aria-label="Close Bruce Vision">×</button></div>
+    <div id="bruce-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+      <div class="bruce-message">Welcome to Unknown Visions. I'm Bruce Vision, your digital R&amp;D guide. Ask me about VYON, the five laboratory modes, our development roadmap, or Arinjah's Eclipse Nexus.</div>
+    </div>
+    <div class="bruce-quick" aria-label="Suggested questions">
+      <button type="button" class="bruce-topic" data-question="What are the VYON devices?">VYON devices</button>
+      <button type="button" class="bruce-topic" data-question="What are the five laboratory modes?">Lab modes</button>
+      <button type="button" class="bruce-topic" data-question="What is the Eclipse Nexus?">Eclipse Nexus</button>
+      <button type="button" class="bruce-topic" data-question="What is the development roadmap?">R&amp;D roadmap</button>
+    </div>
+    <form id="bruce-form"><input id="bruce-input" type="text" maxlength="300" placeholder="Ask a question…" aria-label="Ask Bruce Vision a question" autocomplete="off" required><button id="bruce-send" type="submit">Send</button></form>
+  </div>
+</aside>
+
 <script>
 const products={
 watch:{title:"VYON Smartwatch",description:"A wrist-worn interface for organizing ideas, navigating creative projects and accessing a future digital assistant.",research:["Compact interface and accessible controls","Creative idea capture and project shortcuts","Connectivity, power and enclosure design"]},
@@ -58,5 +107,117 @@ const deviceButtons=[...document.querySelectorAll(".device")], modeButtons=[...d
 deviceButtons.forEach(button=>button.addEventListener("click",()=>{const p=products[button.dataset.device];deviceButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));document.getElementById("productTitle").textContent=p.title;document.getElementById("productDescription").textContent=p.description;document.getElementById("researchList").replaceChildren(...p.research.map(s=>{const li=document.createElement("li");li.textContent=s;return li}));}));
 modeButtons.forEach(button=>button.addEventListener("click",()=>{const m=modes[button.dataset.mode];modeButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));document.getElementById("modeTitle").textContent=m[0]+" Mode";document.getElementById("modeDescription").textContent=m[1];}));
 </script>
+
+<script>
+(() => {
+  "use strict";
+  const get=id=>document.getElementById(id);
+  const launch=get("bruce-launch"),panel=get("bruce-panel"), close=get("bruce-close"),log=get("bruce-log"),input=get("bruce-input");
+  const questionButtons=[...document.querySelectorAll("#bruce-widget .bruce-topic")];
+  const activeDevice=()=>deviceButtons.find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.device;
+  const activeMode=()=>modeButtons.find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.mode;
+  const devicePatterns={
+    watch:/\b(?:smart\s*watch(?:es)?|watch(?:es)?|wrist(?:band)?)\b/,
+    ring:/\b(?:smart\s*ring(?:s)?|ring(?:s)?)\b/,
+    glasses:/\b(?:smart\s*glass(?:es)?|glass(?:es)?|spectacles|ar|augmented reality)\b/,
+    vr:/\b(?:vr|virtual reality|goggle(?:s)?|headset(?:s)?)\b/
+  };
+  const modePatterns={
+    scientist:/\b(?:scientist|scientific|science)\b/,
+    engineer:/\b(?:engineer(?:ing)?|engineering mode)\b/,
+    developer:/\b(?:developer|development mode|coding|programming|software mode)\b/,
+    customer:/\b(?:customer|consumer|user experience)\b/,
+    mystic:/\b(?:mystic|mystical|aetherion|philosophy)\b/
+  };
+  const links={nexus:{label:"Open Eclipse Nexus",href:"./nexus.html"},vision:{label:"Visit Eclipse Vision",href:"https://vision.eclipsestk.com"},stk:{label:"Visit Eclipse STK",href:"https://eclipsestk.com"}};
+  const deviceAction=k=>({label:"View "+products[k].title,kind:"device",key:k});
+  const modeAction=k=>({label:"Open "+modes[k][0]+" Mode",kind:"mode",key:k});
+  function answer(question){
+    const q=question.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9&\s-]/g," ").replace(/\s+/g," ").trim();
+    let d=Object.keys(devicePatterns).filter(k=>devicePatterns[k].test(q));
+    let m=Object.keys(modePatterns).filter(k=>modePatterns[k].test(q));
+    const allD=/\b(?:all (?:four |4 )?(?:vy[o0]n |wearable )?(?:devices|products|concepts)|four (?:vy[o0]n )?(?:devices|products|concepts)|vy[o0]n (?:devices|products|lineup|family|ecosystem)|wearables|technology concepts)\b/.test(q);
+    const allM=/\b(?:five (?:lab(?:oratory)? )?modes|all (?:five )?(?:lab(?:oratory)? )?modes|lab(?:oratory)? modes|rd modes|r&d modes)\b/.test(q);
+    const currentD=/\b(?:this|current|selected) (?:device|product|concept)\b/.test(q);
+    const currentM=/\b(?:this|current|selected) mode\b/.test(q);
+    if(currentD&&!d.length&&activeDevice())d=[activeDevice()];
+    if(currentM&&!m.length&&activeMode())m=[activeMode()];
+    if(allD)d=Object.keys(products);
+    if(allM)m=Object.keys(modes);
+    const nexus=/\b(?:eclipse nexus|nexus|arinjah|key master|portal|gateway)\b/.test(q);
+    const vision=/\b(?:eclipse vision|art gallery|artwork gallery)\b/.test(q);
+    const stk=/\b(?:eclipse stk|eclipse essence|fashion store|digital shop)\b/.test(q);
+    const roadmap=/\b(?:roadmap|development plan|development stages|research process|prototype stages|how .*develop|how .*build|next steps|timeline)\b/.test(q);
+    const specs=/\b(?:price|pricing|cost|buy|purchase|preorder|available|release|specifications?|battery life|battery capacity|resolution|launch date|waterproof|weight|measurements)\b/.test(q);
+    const own=/\b(?:bruce vision|who are you|what are you|what can you do|are you ai|artificial intelligence|your role|digital assistant)\b/.test(q);
+    const genericLab=/\b(?:r&d|rd lab|laboratory|unknown visions|research lab)\b/.test(q);
+    const genericVyon=/\bvy[o0]n\b/.test(q);
+    const parts=[], actions=[];
+    if(d.length){
+      if(d.length===4){parts.push("VYON is Unknown Visions' proposed wearable technology family: "+d.map(k=>products[k].title).join(", ")+". Select a device to explore its concept and research priorities.");}
+      else for(const k of d){const p=products[k];parts.push(p.title+" — "+p.description+"\nResearch priorities: "+p.research.join("; ")+".");}
+      actions.push(...d.map(deviceAction));
+    }else if(genericVyon&&!nexus&&!m.length&&!allM&&!own){parts.push("VYON is the proposed product family developed by Unknown Visions: "+Object.values(products).map(p=>p.title).join(", ")+". These are concept-stage devices.");actions.push(...Object.keys(products).map(deviceAction));}
+    if(m.length){
+      if(m.length===5){parts.push("The five laboratory modes are Scientist (research), Engineer (prototyping), Developer (software), Customer (user experience), and Mystic (Aetherion-inspired philosophy).");}
+      else for(const k of m){parts.push(modes[k][0]+" Mode — "+modes[k][1]);}
+      actions.push(...m.map(modeAction));
+    }
+    if(nexus){parts.push("Eclipse Nexus is the animated gateway linking Unknown Visions, Eclipse Vision and Eclipse STK. Arinjah, the symbolic Key Master, governs the gateway; I guide the research experience.");actions.push(links.nexus);}
+    if(vision){parts.push("Eclipse Vision is the creative visualization division for art, animation, comics and design.");actions.push(links.vision);}
+    if(stk){parts.push("Eclipse STK is the central fashion, products and commerce ecosystem.");actions.push(links.stk);}
+    if(roadmap){parts.push("The proposed development roadmap follows four stages: Research → Blueprints → Prototyping → Testing. Establish requirements, design interfaces and enclosures, build proof-of-concept devices, then validate comfort, reliability and safety. No release dates have been established here.");}
+    if(own){parts.push("I'm Bruce Vision V1, the built-in research guide for Unknown Visions. I answer from a curated local set of information about the four VYON concepts, the lab modes and the Eclipse ecosystem. I'm not a live generative AI or internet research service.");}
+    if(genericLab&&!parts.length){parts.push("Unknown Visions is the digital R&D laboratory for wearable technology and creative computing. Explore the VYON concepts, or choose Scientist, Engineer, Developer, Customer or Mystic Mode to see a proposed research workflow.");actions.push(...Object.keys(modes).map(modeAction));}
+    if(specs){parts.push("These devices are concept-stage research proposals. Verified specifications, prices, sale availability and release dates have not been established.");}
+    if(!parts.length&&/^(?:hi|hello|hey|good morning|good evening|thanks|thank you)(?: bruce(?: vision)?)?$/.test(q)){parts.push("Hello! Choose a suggested topic or ask me about a VYON device, a laboratory mode, or Eclipse Nexus.");}
+    if(!parts.length){parts.push("I don't have a built-in answer for that yet. Try a question about VYON Smartwatch, Smart Rings, Smart Glasses, VR Goggles, the five lab modes, or Eclipse Nexus.");}
+    return {text:parts.join("\n\n"),actions};
+  }
+  function setOpen(open,returnFocus=true){
+    panel.hidden=!open;
+    launch.hidden=open;
+    launch.setAttribute("aria-expanded",String(open));
+    if(open){close.focus();log.scrollTop=log.scrollHeight;}
+    else if(returnFocus){launch.focus();}
+  }
+  function addMessage(text,fromUser=false,actions=[]){
+    const bubble=document.createElement("div");
+    bubble.className="bruce-message"+(fromUser?" user":"");
+    bubble.textContent=text;
+    if(actions.length){
+      const group=document.createElement("div");group.className="bruce-actions";
+      for(const a of actions){
+        const control=document.createElement(a.href?"a":"button");control.className="bruce-action";control.textContent=a.label;
+        if(a.href){control.href=a.href;}
+        else{
+          control.type="button";
+          control.addEventListener("click",()=>{
+            const buttons=a.kind==="device"?deviceButtons:modeButtons;
+            const b=buttons.find(el=>el.dataset[a.kind]===a.key);
+            if(b){b.click();setOpen(false,false);b.scrollIntoView({block:"center"});b.focus({preventScroll:true});}
+          });
+        }
+        group.appendChild(control);
+      }
+      bubble.appendChild(group);
+    }
+    log.appendChild(bubble);
+    log.scrollTop=log.scrollHeight;
+  }
+  function ask(text){
+    const q=text.trim().slice(0,300);if(!q)return;
+    addMessage(q,true);
+    const result=answer(q);
+    addMessage(result.text,false,result.actions);
+  }
+  launch.addEventListener("click",()=>setOpen(true));
+  close.addEventListener("click",()=>setOpen(false));
+  panel.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();setOpen(false);}});
+  questionButtons.forEach(b=>b.addEventListener("click",()=>ask(b.dataset.question)));
+  get("bruce-form").addEventListener("submit",e=>{e.preventDefault();ask(input.value);input.value="";});
+})();
+</script>
+
 </body>
 </html>
