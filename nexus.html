@@ -6,7 +6,7 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>Eclipse Nexus | Arinjah</title>
+<title>Eclipse Nexus | Yashua / The Creative Founder</title>
 
 <style>
 
@@ -102,6 +102,11 @@ p {
   font-size: 13px;
   letter-spacing: 4px;
   margin-top: 10px;
+}
+
+.founder-name {
+  font-weight: 700;
+  color: var(--energy);
 }
 
 @keyframes rotate {
@@ -221,12 +226,12 @@ footer a {
 
     <div class="core">
       <div class="core-symbol">✧</div>
-      <div class="core-name">ARINJAH</div>
+      <div class="core-name">YASHUA</div>
     </div>
 
   </div>
 
-  <p>The Key Master — Guardian of the Gateway</p>
+  <p class="founder-name">Yashua / The Creative Founder</p>
 
   <section class="destinations"
   aria-label="Choose a destination">
@@ -272,8 +277,8 @@ footer a {
       engineering and innovation.
     </p>
 
-    <p id="arinjahMessage">
-      Arinjah: The path to invention
+    <p id="founderMessage">
+      Yashua: The path to invention
       begins with a question.
     </p>
 
@@ -309,7 +314,7 @@ const portals = {
     description:
       "The laboratory of research, engineering and innovation.",
     message:
-      "Arinjah: The path to invention begins with a question.",
+      "Yashua: The path to invention begins with a question.",
     url: "./index.html"
   },
 
@@ -319,7 +324,7 @@ const portals = {
     description:
       "The realm of art, animation, comics and creative visualization.",
     message:
-      "Arinjah: Imagination is the doorway between possibility and reality.",
+      "Yashua: Imagination is the doorway between possibility and reality.",
     url: "https://vision.eclipsestk.com"
   },
 
@@ -329,7 +334,7 @@ const portals = {
     description:
       "The central ecosystem of fashion, products, design and culture.",
     message:
-      "Arinjah: Through creation, a vision becomes tangible.",
+      "Yashua: Through creation, a vision becomes tangible.",
     url: "https://eclipsestk.com"
   }
 
@@ -349,7 +354,7 @@ function selectPortal(key, button) {
   document.getElementById("portalDescription")
     .textContent = portal.description;
 
-  document.getElementById("arinjahMessage")
+  document.getElementById("founderMessage")
     .textContent = portal.message;
 
   const link = document.getElementById("portalLink");
