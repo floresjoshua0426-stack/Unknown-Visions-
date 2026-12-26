@@ -46,7 +46,7 @@ body{padding-bottom:72px}
 </head>
 <body>
 <div class="shell">
-<header class="header"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>UNKNOWN VISIONS</a><nav class="nav" aria-label="Main navigation"><a href="#prototypes">Concepts</a><a href="#lab">R&amp;D Lab</a><a class="nexus" href="./nexus.html?v=creative-founder">Eclipse Nexus</a></nav></header>
+<header class="header"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>UNKNOWN VISIONS</a><nav class="nav" aria-label="Main navigation"><a href="#prototypes">Concepts</a><a href="#lab">R&amp;D Lab</a><a class="nexus" href="./nexus.html?v=direct-shop">Eclipse Nexus</a><a class="nexus" style="border-color:#e9c77b;color:#e9c77b;font-weight:700" href="https://eclipse-essence.square.site/s/shop" target="_blank" rel="noopener noreferrer">Digital Shop ↗</a></nav></header>
 <main>
 <div class="hero"><div><div class="eyebrow">WEARABLE TECHNOLOGY · RESEARCH &amp; DEVELOPMENT</div><h1>Technology for the creative mind.</h1><p>Unknown Visions explores how wearable interfaces, spatial computing and digital tools can connect imagination with invention.</p><a class="cta" href="#prototypes">Explore technology concepts</a></div><div class="orb" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="orb-core">VYON<small>RESEARCH LAB</small></div></div></div>
 <section id="prototypes">
@@ -67,7 +67,7 @@ body{padding-bottom:72px}
 <div class="lab-output" aria-live="polite"><h3 id="modeTitle">Scientist Mode</h3><p id="modeDescription">Research interaction techniques, materials, ergonomics and energy efficiency. Document hypotheses and evaluate evidence before choosing a design direction.</p></div>
 </section>
 <section><h2>Development roadmap</h2><p class="section-intro">Proposed progression from initial concepts to tested hardware.</p><div class="roadmap"><article class="phase"><span class="mini">DISCOVERY</span><h3>Research</h3><p>Define problems, requirements and user needs.</p></article><article class="phase"><span class="mini">DESIGN</span><h3>Blueprints</h3><p>Sketch interfaces, enclosures and system architecture.</p></article><article class="phase"><span class="mini">ENGINEERING</span><h3>Prototyping</h3><p>Evaluate components, build proof-of-concept devices.</p></article><article class="phase"><span class="mini">VALIDATION</span><h3>Testing</h3><p>Assess usability, reliability, comfort and safety before any release.</p></article></div></section>
-<section><h2>Eclipse ecosystem</h2><div class="links"><a class="link" style="--accent:#59d8ff" href="./nexus.html?v=creative-founder">Eclipse Nexus<small>Yashua / The Creative Founder</small></a><a class="link" style="--accent:#c084fc" href="https://vision.eclipsestk.com">Eclipse Vision<small>Creative visualization</small></a><a class="link" style="--accent:#e9c77b" href="https://eclipsestk.com">Eclipse STK<small>Fashion and commerce</small></a></div></section>
+<section><h2>Eclipse ecosystem</h2><div class="links"><a class="link" style="--accent:#59d8ff" href="./nexus.html?v=direct-shop">Eclipse Nexus<small>Yashua / The Creative Founder</small></a><a class="link" style="--accent:#c084fc" href="https://vision.eclipsestk.com">Eclipse Vision<small>Creative visualization</small></a><a class="link" style="--accent:#e9c77b" href="https://eclipsestk.com">Eclipse STK<small>Fashion and commerce</small></a></div></section>
 </main>
 <footer class="foot"><span>Unknown Visions · Experimental concepts</span><span>Revolutionizing Design at the Speed of Light.</span></footer>
 </div>
@@ -83,6 +83,7 @@ body{padding-bottom:72px}
       <button type="button" class="bruce-topic" data-question="What are the VYON devices?">VYON devices</button>
       <button type="button" class="bruce-topic" data-question="What are the five laboratory modes?">Lab modes</button>
       <button type="button" class="bruce-topic" data-question="What is the Eclipse Nexus?">Eclipse Nexus</button>
+      <button type="button" class="bruce-topic" data-question="Where is the digital shop?">Digital Shop</button>
       <button type="button" class="bruce-topic" data-question="What is the development roadmap?">R&amp;D roadmap</button>
     </div>
     <form id="bruce-form"><input id="bruce-input" type="text" maxlength="300" placeholder="Ask a question…" aria-label="Ask Bruce Vision a question" autocomplete="off" required><button id="bruce-send" type="submit">Send</button></form>
@@ -129,7 +130,7 @@ modeButtons.forEach(button=>button.addEventListener("click",()=>{const m=modes[b
     customer:/\b(?:customer|consumer|user experience)\b/,
     mystic:/\b(?:mystic|mystical|aetherion|philosophy)\b/
   };
-  const links={nexus:{label:"Open Eclipse Nexus",href:"./nexus.html?v=creative-founder"},vision:{label:"Visit Eclipse Vision",href:"https://vision.eclipsestk.com"},stk:{label:"Visit Eclipse STK",href:"https://eclipsestk.com"}};
+  const links={nexus:{label:"Open Eclipse Nexus",href:"./nexus.html?v=direct-shop"},vision:{label:"Visit Eclipse Vision",href:"https://vision.eclipsestk.com"},stk:{label:"Visit Eclipse STK",href:"https://eclipsestk.com"},shop:{label:"Open Digital Shop",href:"https://eclipse-essence.square.site/s/shop"}};
   const deviceAction=k=>({label:"View "+products[k].title,kind:"device",key:k});
   const modeAction=k=>({label:"Open "+modes[k][0]+" Mode",kind:"mode",key:k});
   function answer(question){
@@ -146,7 +147,8 @@ modeButtons.forEach(button=>button.addEventListener("click",()=>{const m=modes[b
     if(allM)m=Object.keys(modes);
     const nexus=/\b(?:eclipse nexus|nexus|yashua|creative founder|arinjah|key master|portal|gateway)\b/.test(q);
     const vision=/\b(?:eclipse vision|art gallery|artwork gallery)\b/.test(q);
-    const stk=/\b(?:eclipse stk|eclipse essence|fashion store|digital shop)\b/.test(q);
+    const stk=/\b(?:eclipse stk|eclipse essence)\b/.test(q);
+    const shop=/\b(?:shop|store|catalog|catalogue|buy|purchase|order|apparel|clothing)\b/.test(q);
     const roadmap=/\b(?:roadmap|development plan|development stages|research process|prototype stages|how .*develop|how .*build|next steps|timeline)\b/.test(q);
     const specs=/\b(?:price|pricing|cost|buy|purchase|preorder|available|release|specifications?|battery life|battery capacity|resolution|launch date|waterproof|weight|measurements)\b/.test(q);
     const own=/\b(?:bruce vision|who are you|what are you|what can you do|are you ai|artificial intelligence|your role|digital assistant)\b/.test(q);
@@ -166,6 +168,7 @@ modeButtons.forEach(button=>button.addEventListener("click",()=>{const m=modes[b
     if(nexus){parts.push("Eclipse Nexus is the animated gateway linking Unknown Visions, Eclipse Vision and Eclipse STK. Yashua / The Creative Founder guides the gateway; I guide the research experience.");actions.push(links.nexus);}
     if(vision){parts.push("Eclipse Vision is the creative visualization division for art, animation, comics and design.");actions.push(links.vision);}
     if(stk){parts.push("Eclipse STK is the central fashion, products and commerce ecosystem.");actions.push(links.stk);}
+    if(shop){parts.push("You can browse available Eclipse Essence clothing and art in the direct digital shop.");actions.push(links.shop);}
     if(roadmap){parts.push("The proposed development roadmap follows four stages: Research → Blueprints → Prototyping → Testing. Establish requirements, design interfaces and enclosures, build proof-of-concept devices, then validate comfort, reliability and safety. No release dates have been established here.");}
     if(own){parts.push("I'm Bruce Vision V1, the built-in research guide for Unknown Visions. I answer from a curated local set of information about the four VYON concepts, the lab modes and the Eclipse ecosystem. I'm not a live generative AI or internet research service.");}
     if(genericLab&&!parts.length){parts.push("Unknown Visions is the digital R&D laboratory for wearable technology and creative computing. Explore the VYON concepts, or choose Scientist, Engineer, Developer, Customer or Mystic Mode to see a proposed research workflow.");actions.push(...Object.keys(modes).map(modeAction));}
